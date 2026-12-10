@@ -1,0 +1,12 @@
+node_modules/
+.DS_Store
+.env
+.env.*
+!.env.example
+
+# Xcode and CocoaPods outputs
+ios/App/Pods/
+ios/App/App/public/
+ios/App/DerivedData/
+*.xcuserstate
+xcuserdata/

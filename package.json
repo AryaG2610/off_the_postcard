@@ -6,9 +6,17 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test:sync": "node --test",
+    "ios:add": "cap add ios",
+    "ios:sync": "npm run build && cap sync ios",
+    "ios:open": "cap open ios",
+    "ios:run": "npm run ios:sync && cap run ios"
   },
   "dependencies": {
+    "@capacitor/core": "^7.6.11",
+    "@capacitor/ios": "^7.6.11",
+    "@supabase/supabase-js": "^2.120.0",
     "@vitejs/plugin-react": "^4.3.4",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
@@ -16,5 +24,8 @@
     "topojson-client": "^3.1.0",
     "vite": "^6.0.5",
     "world-atlas": "^2.0.2"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^7.6.11"
   }
 }
