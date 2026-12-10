@@ -35,16 +35,6 @@ function saveConflictBackup(userId, kind, destinations) {
     destinations
   }, ...prior];
   localStorage.setItem(BACKUP_KEY, JSON.stringify(backups));
-  return backups.length;
-}
-
-function readConflictBackups() {
-  try {
-    const backups = JSON.parse(localStorage.getItem(BACKUP_KEY) || '[]');
-    return Array.isArray(backups) ? backups : [];
-  } catch {
-    return [];
-  }
 }
 
 function validDestinations(value) {
@@ -67,7 +57,6 @@ export default function SupabaseSync({ destinations, onCloudApply, onReady, onAc
   const [messageKind, setMessageKind] = useState('info');
   const [busy, setBusy] = useState(false);
   const [conflict, setConflictState] = useState(null);
-  const [backupCount, setBackupCount] = useState(() => readConflictBackups().length);
   const [syncStatus, setSyncStatus] = useState('checking');
   const setConflict = (value) => {
     conflictRef.current = value;
@@ -328,7 +317,7 @@ export default function SupabaseSync({ destinations, onCloudApply, onReady, onAc
         return;
       }
       if (choice === 'cloud') {
-        setBackupCount(saveConflictBackup(session.user.id, 'local-before-use-cloud', currentLocal));
+        saveConflictBackup(session.user.id, 'local-before-use-cloud', currentLocal);
         writeBase(session.user.id, remote);
         onCloudApply(retainLocalPhotoCache(localRef.current, await hydrateNotebookPhotos(client, remote.destinations)));
         setConflict(null);
@@ -338,10 +327,10 @@ export default function SupabaseSync({ destinations, onCloudApply, onReady, onAc
 
       let next = conflict.local;
       if (choice === 'merge') {
-        setBackupCount(saveConflictBackup(session.user.id, 'cloud-before-merge', remote.destinations));
+        saveConflictBackup(session.user.id, 'cloud-before-merge', remote.destinations);
         next = mergeDestinations(currentLocal, remote.destinations);
       } else {
-        setBackupCount(saveConflictBackup(session.user.id, 'cloud-before-keep-local', remote.destinations));
+        saveConflictBackup(session.user.id, 'cloud-before-keep-local', remote.destinations);
         next = currentLocal;
       }
 
@@ -383,16 +372,6 @@ export default function SupabaseSync({ destinations, onCloudApply, onReady, onAc
     setBusy(false);
   };
 
-  const downloadBackups = () => {
-    const blob = new Blob([JSON.stringify(readConflictBackups(), null, 2)], { type: 'application/json' });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement('a');
-    link.href = url;
-    link.download = 'postcard-conflict-backups.json';
-    link.click();
-    URL.revokeObjectURL(url);
-  };
-
   useEffect(() => {
     onAccountState(session ? {
       email: session.user.email,
@@ -407,13 +386,11 @@ export default function SupabaseSync({ destinations, onCloudApply, onReady, onAc
       message,
       messageKind,
       conflict,
-      backupCount,
       busy,
       signOut,
-      resolveConflict,
-      downloadBackups
+      resolveConflict
     } : null);
-  }, [session, syncStatus, message, messageKind, conflict, backupCount, busy]);
+  }, [session, syncStatus, message, messageKind, conflict, busy]);
 
   if (!cloudSyncConfigured) return <section className="postcard-auth">
     <div className="postcard-auth-card">
