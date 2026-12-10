@@ -431,7 +431,6 @@ export default function SupabaseSync({ destinations, onCloudApply, onReady, onAc
         <p className="kicker">A field notebook for slow travel</p>
         <h1>Postcard</h1>
         <p>Keep the places you dream about, plan, and remember—together on every device.</p>
-        <div className="postcard-auth-note"><span>✦</span> Your notebook follows you from web to iPhone.</div>
       </div>
       <form className="postcard-auth-form" onSubmit={submitAuth}>
         <p className="eyebrow">{authMode === 'signin' ? 'Welcome back' : 'Start your notebook'}</p>
