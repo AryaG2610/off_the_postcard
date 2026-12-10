@@ -68,7 +68,7 @@
   .wrap[data-mobile-section="trip"]>.grid>.page{display:block}
   .plate{overflow:hidden;border-radius:4px}
   .map-shell>svg{width:100%;min-width:0;min-height:0;height:auto}
-  .map-help{padding:10px 12px;font-size:.8rem}
+  .map-help{display:none}
   .map-actions{justify-content:stretch}
   .map-actions>.btn{width:100%;min-height:48px}
   .draft{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;padding:14px}
